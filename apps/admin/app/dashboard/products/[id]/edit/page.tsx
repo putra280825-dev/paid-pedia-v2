@@ -1,6 +1,6 @@
 import { prisma } from "@paidpedia/database";
 import { notFound } from "next/navigation";
-import { updateProduct } from "../../actions/updateProduct";
+import ProductEditForm from "./ProductEditForm";
 
 type Props = {
   params: Promise<{
@@ -21,92 +21,57 @@ export default async function EditProductPage({ params }: Props) {
     notFound();
   }
 
-  const categories = await prisma.category.findMany({
-    orderBy: {
-      name: "asc",
-    },
-  });
+  const [categories, productTypes] = await Promise.all([
+    prisma.category.findMany({
+      orderBy: {
+        name: "asc",
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+    }),
+
+    prisma.productType.findMany({
+      orderBy: {
+        name: "asc",
+      },
+      select: {
+        id: true,
+        name: true,
+        categoryId: true,
+        isActive: true,
+      },
+    }),
+  ]);
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-white">
-        Edit Produk
-      </h1>
+      <div>
+        <h1 className="text-3xl font-bold text-white">
+          Edit Produk
+        </h1>
 
-      <form
-        action={updateProduct.bind(null, id)}
-        className="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6"
-      >
-        <div>
-          <label className="mb-2 block text-sm text-zinc-400">
-            Nama Produk
-          </label>
+        <p className="mt-2 text-zinc-400">
+          Ubah informasi dan gambar produk.
+        </p>
+      </div>
 
-          <input
-            name="name"
-            required
-            defaultValue={product.name}
-            className="w-full rounded-lg bg-zinc-800 p-3 text-white"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm text-zinc-400">
-            Kategori
-          </label>
-
-          <select
-            name="categoryId"
-            required
-            defaultValue={product.categoryId}
-            className="w-full rounded-lg bg-zinc-800 p-3 text-white"
-          >
-            {categories.map((category) => (
-              <option
-                key={category.id}
-                value={category.id}
-              >
-                {category.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm text-zinc-400">
-            Harga
-          </label>
-
-          <input
-            name="price"
-            type="number"
-            required
-            defaultValue={Number(product.price)}
-            className="w-full rounded-lg bg-zinc-800 p-3 text-white"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm text-zinc-400">
-            Stock
-          </label>
-
-          <input
-            name="stock"
-            type="number"
-            required
-            defaultValue={product.stock}
-            className="w-full rounded-lg bg-zinc-800 p-3 text-white"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="rounded-lg bg-blue-600 px-5 py-3 text-white hover:bg-blue-700"
-        >
-          Update Produk
-        </button>
-      </form>
+      <ProductEditForm
+        id={id}
+        product={{
+          name: product.name,
+          thumbnail: product.thumbnail,
+          backgroundImage: product.backgroundImage,
+          categoryId: product.categoryId,
+          productTypeId: product.productTypeId,
+          images: product.images,
+          price: Number(product.price),
+          stock: product.stock,
+        }}
+        categories={categories}
+        productTypes={productTypes}
+      />
     </div>
   );
 }

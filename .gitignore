@@ -1,8 +1,32 @@
-node_modules
-# Keep environment variables out of version control
-.env
-
-/generated/prisma
-postgresql_16.exe
 node_modules/
 .next/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Generated Prisma
+/generated/prisma
+
+# PostgreSQL installer
+postgresql_16.exe
+
+# Local uploaded files
+apps/admin/public/uploads/
+apps/web/public/uploads/
+
+# Local backup files
+prisma/schema.prisma.backup
+# Patch & audit backups
+*.bak*
+*.backup
+*-backup
+*-backup.txt
+*-original.txt
+*.before-*
+paidpedia-*/
+/final/
+/rank-final/
+/*.txt
+/*.sql

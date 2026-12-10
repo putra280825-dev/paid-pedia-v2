@@ -1,5 +1,6 @@
 import Sidebar from "@/components/layout/Sidebar";
 import Navbar from "@/components/layout/Navbar";
+import OrderLiveNotifications from "@/components/OrderLiveNotifications";
 
 export default function DashboardLayout({
   children,
@@ -12,6 +13,7 @@ export default function DashboardLayout({
 
       <div className="flex-1 flex flex-col">
         <Navbar />
+        <OrderLiveNotifications />
 
         <main className="flex-1 p-6 bg-zinc-900">
           {children}
