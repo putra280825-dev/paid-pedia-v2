@@ -1,9 +1,8 @@
 ﻿"use server";
 
 import { requireAdminAction } from "@/lib/require-admin-action";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import crypto from "crypto";
+import { storeImage } from "@paidpedia/storage";
 
 const MAX_SIZE = 5 * 1024 * 1024;
 
@@ -32,19 +31,8 @@ export async function uploadBanner(formData: FormData) {
     throw new Error("Ukuran gambar maksimal 5MB.");
   }
 
-  const rootPath = path.resolve(process.cwd(), "..", "..");
   const fileName = `${crypto.randomUUID()}${extension}`;
-  const directories = [
-    path.join(rootPath, "apps", "admin", "public", "uploads", "banners"),
-    path.join(rootPath, "apps", "web", "public", "uploads", "banners"),
-  ];
-
   const bytes = Buffer.from(await file.arrayBuffer());
 
-  for (const directory of directories) {
-    await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, fileName), bytes);
-  }
-
-  return `/uploads/banners/${fileName}`;
+  return storeImage(bytes, "banners", fileName, file.type);
 }

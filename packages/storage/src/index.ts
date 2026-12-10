@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import { put } from "@vercel/blob";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
@@ -34,6 +35,42 @@ function getExtension(file: File) {
   return "";
 }
 
+/**
+ * Simpan gambar hasil upload.
+ * - Di Vercel (env BLOB_READ_WRITE_TOKEN ada): upload ke Vercel Blob,
+ *   return URL publik Blob.
+ * - Di lokal (tanpa token): tulis ke public/uploads kedua app seperti
+ *   sebelumnya, return path /uploads/<folder>/<fileName>.
+ */
+export async function storeImage(
+  buffer: Buffer,
+  folder: string,
+  fileName: string,
+  contentType: string
+) {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`${folder}/${fileName}`, buffer, {
+      access: "public",
+      contentType,
+      addRandomSuffix: false,
+    });
+    return blob.url;
+  }
+
+  const rootPath = path.resolve(process.cwd(), "..", "..");
+  const directories = [
+    path.join(rootPath, "apps", "admin", "public", "uploads", folder),
+    path.join(rootPath, "apps", "web", "public", "uploads", folder),
+  ];
+
+  for (const directory of directories) {
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, fileName), buffer);
+  }
+
+  return `/uploads/${folder}/${fileName}`;
+}
+
 export async function saveProductImage(file: File) {
   if (!(file instanceof File) || file.size <= 0) {
     throw new Error("File gambar tidak valid.");
@@ -58,48 +95,7 @@ export async function saveProductImage(file: File) {
   }
 
   const fileName = `${crypto.randomUUID()}${extension}`;
+  const bytes = Buffer.from(await file.arrayBuffer());
 
-  const rootPath = path.resolve(process.cwd(), "..", "..");
-
-  const adminUploadDir = path.join(
-    rootPath,
-    "apps",
-    "admin",
-    "public",
-    "uploads",
-    "products"
-  );
-
-  const webUploadDir = path.join(
-    rootPath,
-    "apps",
-    "web",
-    "public",
-    "uploads",
-    "products"
-  );
-
-  await mkdir(adminUploadDir, {
-    recursive: true,
-  });
-
-  await mkdir(webUploadDir, {
-    recursive: true,
-  });
-
-  const bytes = Buffer.from(
-    await file.arrayBuffer()
-  );
-
-  await writeFile(
-    path.join(adminUploadDir, fileName),
-    bytes
-  );
-
-  await writeFile(
-    path.join(webUploadDir, fileName),
-    bytes
-  );
-
-  return `/uploads/products/${fileName}`;
+  return storeImage(bytes, "products", fileName, file.type);
 }

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { storeImage } from "@paidpedia/storage";
 import { randomUUID } from "node:crypto";
 import { adminApiDenied, requireAdminApi } from "@/lib/admin-api-auth";
 
@@ -50,21 +49,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Isi file tidak sesuai dengan format gambar." }, { status: 415 });
     }
 
-    // The Admin preview and customer Web app both serve public files from their own public directories.
-    const adminUploadDir = path.resolve(process.cwd(), "public", "uploads", "qris");
-    const webUploadDir = path.resolve(process.cwd(), "..", "web", "public", "uploads", "qris");
-    await Promise.all([
-      mkdir(adminUploadDir, { recursive: true }),
-      mkdir(webUploadDir, { recursive: true }),
-    ]);
-
     const fileName = `qris-${randomUUID()}${imageType.extension}`;
-    await Promise.all([
-      writeFile(path.join(adminUploadDir, fileName), buffer, { flag: "wx" }),
-      writeFile(path.join(webUploadDir, fileName), buffer, { flag: "wx" }),
-    ]);
+    const url = await storeImage(buffer, "qris", fileName, value.type);
 
-    return NextResponse.json({ success: true, url: `/uploads/qris/${fileName}` });
+    return NextResponse.json({ success: true, url });
   } catch (error) {
     console.error("QRIS upload failed:", error);
     return NextResponse.json({ error: "Gagal mengupload gambar." }, { status: 500 });
