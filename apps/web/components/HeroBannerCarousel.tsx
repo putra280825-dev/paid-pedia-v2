@@ -68,7 +68,7 @@ export default function HeroBannerCarousel({
 
   return (
     <div
-      className="hero-banner group relative isolate min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#171719] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:min-h-[360px] lg:min-h-[420px]"
+      className="hero-banner group relative isolate aspect-[3/1] overflow-hidden rounded-2xl border border-white/10 bg-[#171719] shadow-[0_24px_80px_rgba(0,0,0,0.28)] lg:aspect-auto lg:min-h-[420px]"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -83,7 +83,7 @@ export default function HeroBannerCarousel({
         <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_78%_34%,rgba(250,204,21,0.18),transparent_26%),radial-gradient(ellipse_at_12%_88%,rgba(161,161,170,0.12),transparent_35%),linear-gradient(115deg,#111113_0%,#272528_52%,#151517_100%)]" />
       )}
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0b0c]/95 via-[#0b0b0c]/70 to-[#0b0b0c]/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0b0c]/35 via-transparent to-transparent" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
 
       {/* Soft cinematic light sweep */}
@@ -99,7 +99,7 @@ export default function HeroBannerCarousel({
       />
 
       {hasMultipleSlides && (
-        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center p-6 sm:p-8">
+        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center p-3 sm:p-8">
           <div
             className="flex max-w-full flex-wrap items-center justify-center gap-2"
             aria-label="Navigasi banner"
