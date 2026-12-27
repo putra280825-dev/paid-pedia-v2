@@ -196,7 +196,7 @@ export default async function SiteNavbar({
             className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-yellow-300 px-1.5 py-2.5 text-[11px] font-extrabold text-yellow-300 transition hover:bg-white/[0.04] sm:px-4 sm:text-sm"
           >
             <WalletCards className="h-4 w-4" />
-            {text.products}
+            <span className="sm:hidden">Produk</span><span className="hidden sm:inline">{text.products}</span>
           </Link>
 
           <Link
@@ -204,7 +204,7 @@ export default async function SiteNavbar({
             className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
           >
             <Gamepad2 className="h-4 w-4" />
-            {text.categories}
+            <span className="sm:hidden">Kategori</span><span className="hidden sm:inline">{text.categories}</span>
           </Link>
 
           <Link
@@ -212,7 +212,7 @@ export default async function SiteNavbar({
             className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
           >
             <ClipboardList className="h-4 w-4" />
-            {text.transactions}
+            <span className="sm:hidden">Transaksi</span><span className="hidden sm:inline">{text.transactions}</span>
           </Link>
 
           <Link

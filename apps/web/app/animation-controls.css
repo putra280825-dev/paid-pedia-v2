@@ -211,3 +211,8 @@ html[data-background-animation="none"] .meteor {
 .meteor-6 { top: 34%; left: 42%; animation-duration: 9.5s; animation-delay: 6.8s; }
 .meteor-7 { top: 12%; left: -6%; animation-duration: 8.5s; animation-delay: 4.4s; }
 .meteor-8 { top: 22%; left: 78%; animation-duration: 11s; animation-delay: 8s; }
+@media (max-width: 640px) {
+  .meteor-sky { opacity: 1; }
+  .meteor { width: 130px; height: 3px; }
+  .meteor::before { width: 8px; height: 8px; box-shadow: 0 0 16px 5px rgba(250, 204, 21, 0.9); }
+}
