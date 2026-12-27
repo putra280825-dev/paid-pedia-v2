@@ -99,18 +99,18 @@ export default async function Home() {
       </section>
 
       {/* QUICK TRUST STRIP */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-3 px-4 py-5 sm:grid-cols-3 sm:px-6 lg:px-10">
-        <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-300/10 text-yellow-300"><WalletCards className="h-5 w-5" /></span>
-          <div><p className="text-sm font-bold">Pemesanan Praktis</p><p className="mt-0.5 text-xs text-zinc-400">Pilih produk dan pesan online</p></div>
+      <section className="mx-auto grid max-w-[1440px] grid-cols-3 gap-2 px-3 py-4 sm:gap-3 sm:px-6 sm:py-5 lg:px-10">
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-4 sm:text-left">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-yellow-300/10 text-yellow-300"><WalletCards className="h-5 w-5" /></span>
+          <div><p className="text-[11px] font-bold leading-tight sm:text-sm">Pemesanan Praktis</p><p className="mt-0.5 hidden text-xs text-zinc-400 sm:block">Pilih produk dan pesan online</p></div>
         </div>
-        <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-400/10 text-green-300"><ClipboardList className="h-5 w-5" /></span>
-          <div><p className="text-sm font-bold">Status Transaksi</p><p className="mt-0.5 text-xs text-zinc-400">Pantau pesanan kapan saja</p></div>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-4 sm:text-left">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-green-400/10 text-green-300"><ClipboardList className="h-5 w-5" /></span>
+          <div><p className="text-[11px] font-bold leading-tight sm:text-sm">Status Transaksi</p><p className="mt-0.5 hidden text-xs text-zinc-400 sm:block">Pantau pesanan kapan saja</p></div>
         </div>
-        <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300"><Headphones className="h-5 w-5" /></span>
-          <div><p className="text-sm font-bold">Bantuan Pelanggan</p><p className="mt-0.5 text-xs text-zinc-400">Bantuan untuk pemesananmu</p></div>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-4 sm:text-left">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 bg-sky-400/10 text-sky-300"><Headphones className="h-5 w-5" /></span>
+          <div><p className="text-[11px] font-bold leading-tight sm:text-sm">Bantuan Pelanggan</p><p className="mt-0.5 hidden text-xs text-zinc-400 sm:block">Bantuan untuk pemesananmu</p></div>
         </div>
       </section>
 
