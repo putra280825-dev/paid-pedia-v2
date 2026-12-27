@@ -1,8 +1,8 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@paidpedia/database";
 import { deleteProduct } from "@/app/dashboard/products/actions/deleteproduct";
-import DeleteProductButton from "./DeleteProductButton";
+import DeleteProductButton from "./deleteproductbutton";
 
 export default async function ProductTable() {
   const products = await prisma.product.findMany({
