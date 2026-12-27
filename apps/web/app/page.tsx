@@ -198,8 +198,8 @@ export default async function Home() {
       <footer className="border-t border-white/[0.08] bg-[#0c0c0d]">
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-6 lg:px-10"><PublicSocialLinks /></div>
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-7 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
-          <p>Ã‚Â© {new Date().getFullYear()} {siteName}. Semua hak dilindungi.</p>
-          <div className="flex flex-wrap gap-4"><Link href="/products" className="transition hover:text-yellow-300">Produk</Link><Link href="/orders" className="transition hover:text-yellow-300">Cek transaksi</Link><span>Digital Ã‚Â· Gaming Ã‚Â· Services</span></div>
+          <p>© {new Date().getFullYear()} {siteName}. Semua hak dilindungi.</p>
+          <div className="flex flex-wrap gap-4"><Link href="/products" className="transition hover:text-yellow-300">Produk</Link><Link href="/orders" className="transition hover:text-yellow-300">Cek transaksi</Link><span>Digital · Gaming · Services</span></div>
         </div>
       </footer>
     <LiveChatWidget />

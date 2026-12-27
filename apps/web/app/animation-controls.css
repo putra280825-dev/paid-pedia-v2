@@ -131,12 +131,7 @@ html[data-background-animation="none"] .meteor {
   opacity: 0 !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-background-animation] .meteor {
-    animation: none !important;
-    opacity: 0 !important;
-  }
-}
+/* Meteor tetap jalan di HP walau reduced-motion, atas permintaan pemilik toko. */
 
 .meteor-sky {
   position: absolute;
