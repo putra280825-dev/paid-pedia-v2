@@ -182,10 +182,10 @@ export default async function SiteNavbar({
       </div>
 
       <nav aria-label="Navigasi utama" className="border-t border-white/[0.07]">
-        <div className="mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto px-3 sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-0 px-2 sm:justify-start sm:gap-1 sm:px-6 lg:px-10">
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-xs font-semibold text-zinc-300 transition hover:border-yellow-300 hover:bg-white/[0.04] hover:text-yellow-300 sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-yellow-300 hover:bg-white/[0.04] hover:text-yellow-300 sm:px-4 sm:text-sm"
           >
             <House className="h-4 w-4" />
             {text.home}
@@ -193,7 +193,7 @@ export default async function SiteNavbar({
 
           <Link
             href="/products"
-            className="inline-flex shrink-0 items-center gap-2 border-b-2 border-yellow-300 px-3 py-3 text-xs font-extrabold text-yellow-300 transition hover:bg-white/[0.04] sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-yellow-300 px-1.5 py-2.5 text-[11px] font-extrabold text-yellow-300 transition hover:bg-white/[0.04] sm:px-4 sm:text-sm"
           >
             <WalletCards className="h-4 w-4" />
             {text.products}
@@ -201,7 +201,7 @@ export default async function SiteNavbar({
 
           <Link
             href="/#kategori"
-            className="inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-xs font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
           >
             <Gamepad2 className="h-4 w-4" />
             {text.categories}
@@ -209,7 +209,7 @@ export default async function SiteNavbar({
 
           <Link
             href="/orders"
-            className="inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-xs font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 border-b-2 sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
           >
             <ClipboardList className="h-4 w-4" />
             {text.transactions}
