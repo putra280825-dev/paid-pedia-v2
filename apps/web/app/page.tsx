@@ -127,7 +127,7 @@ export default async function Home() {
 
         {categories.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-            {categories.map((category, index) => (
+            {categories.map((category) => (
               <Link key={category.id} href={`/categories/${category.slug}`} className="group relative flex min-h-36 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#1b1b1d] p-4 transition duration-200 hover:-translate-y-1 hover:border-yellow-300/50 hover:bg-[#222225] sm:min-h-44 sm:p-5">
                 {category.backgroundImage && <img src={category.backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20 transition group-hover:opacity-30" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111112] via-[#111112]/35 to-transparent" />
@@ -138,7 +138,6 @@ export default async function Home() {
                   <h3 className="line-clamp-2 text-sm font-extrabold sm:text-base">{category.name}</h3>
                   <p className="mt-1 text-xs text-zinc-400">{category.products.length ? "Produk tersedia" : "Lihat layanan"}</p>
                 </div>
-                <span className="absolute right-3 top-3 text-xs font-black text-white/20">{String(index + 1).padStart(2, "0")}</span>
               </Link>
             ))}
           </div>
