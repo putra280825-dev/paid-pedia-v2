@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@paidpedia/database";
 import { deleteCategory } from "./actions/deleteCategory";
+import { togglePinCategory } from "./actions/togglePinCategory";
 
 export default async function CategoriesPage() {
   const categories = await prisma.category.findMany({
@@ -11,9 +12,7 @@ export default async function CategoriesPage() {
         },
       },
     },
-    orderBy: {
-      name: "asc",
-    },
+    orderBy: [{ isPinned: "desc" }, { name: "asc" }],
   });
 
   return (
@@ -62,6 +61,13 @@ export default async function CategoriesPage() {
 
                 <td className="p-4">
                   <div className="flex justify-center gap-2">
+                    <form action={togglePinCategory}>
+                      <input type="hidden" name="id" value={category.id} />
+                      <button type="submit" className={category.isPinned ? "rounded-lg bg-yellow-500 px-3 py-2 text-sm font-bold text-black hover:bg-yellow-400" : "rounded-lg bg-zinc-700 px-3 py-2 text-sm text-white hover:bg-zinc-600"}>
+                        {category.isPinned ? "📌 Pin" : "Pin"}
+                      </button>
+                    </form>
+
                     <Link
                       href={`/dashboard/categories/${category.id}/edit`}
                       className="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"

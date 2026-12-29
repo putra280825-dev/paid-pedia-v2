@@ -50,6 +50,7 @@ model Category {
   backgroundImage String?
   updatedAt       DateTime      @updatedAt
   orderFormType   OrderFormType @default(GENERAL)
+  isPinned        Boolean       @default(false)
   products        Product[]
   productTypes    ProductType[]
 }

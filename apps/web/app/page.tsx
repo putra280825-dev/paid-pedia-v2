@@ -43,7 +43,7 @@ export default async function Home() {
       where: {
         products: { some: { isActive: true } },
       },
-      orderBy: { name: "asc" },
+      orderBy: [{ isPinned: "desc" }, { name: "asc" }],
       include: {
         products: {
           where: { isActive: true },
