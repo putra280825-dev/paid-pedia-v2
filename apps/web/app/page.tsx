@@ -4,6 +4,7 @@ import LiveChatWidget from "@/components/LiveChatWidget";
 import SiteNavbar from "@/components/SiteNavbar";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import HeroBannerCarousel from "@/components/HeroBannerCarousel";
+import PromoTicker from "@/components/PromoTicker";
 import Link from "next/link";
 import { prisma } from "@paidpedia/database";
 import BrandName from "@/components/BrandName";
@@ -33,6 +34,9 @@ export default async function Home() {
         siteName: true,
         animationsEnabled: true,
         backgroundAnimation: true,
+        slogan: true,
+        tickerText: true,
+        tickerEnabled: true,
       },
     }),
     prisma.banner.findMany({
@@ -85,8 +89,12 @@ export default async function Home() {
       )}
       <SiteNavbar siteName={siteName} />
 
+      {settings?.slogan?.trim() && (
+        <p className="mx-auto max-w-[1440px] px-4 pt-5 text-center text-sm font-black uppercase tracking-[0.18em] text-yellow-300 sm:px-6 sm:pt-7 sm:text-base lg:px-10">{settings.slogan.trim()}</p>
+      )}
+
       {/* HERO / BANNER */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-5 sm:px-6 sm:pt-7 lg:px-10">
+      <section className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 lg:px-10">
         <HeroBannerCarousel
           siteName={siteName}
           banners={banners.map((banner) => ({
@@ -97,6 +105,10 @@ export default async function Home() {
           }))}
         />
       </section>
+
+      {settings?.tickerEnabled && settings?.tickerText?.trim() && (
+        <div className="mt-4"><PromoTicker text={settings.tickerText.trim()} /></div>
+      )}
 
       {/* QUICK TRUST STRIP */}
       <section className="mx-auto grid max-w-[1440px] grid-cols-3 gap-2 px-3 py-4 sm:gap-3 sm:px-6 sm:py-5 lg:px-10">

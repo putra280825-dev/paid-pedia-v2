@@ -137,7 +137,7 @@ export default async function SiteNavbar({
               type="search"
               placeholder={text.search}
               aria-label={text.searchLabel}
-              className="h-11 w-full rounded-xl border border-white/10 bg-[#232326] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-yellow-300/60 focus:bg-[#28282b] focus:ring-2 focus:ring-yellow-300/10"
+              className="h-11 w-full rounded-xl border border-white/10 bg-[#232326] pl-11 pr-4 text-base text-white outline-none transition placeholder:text-zinc-500 focus:border-yellow-300/60 focus:bg-[#28282b] focus:ring-2 focus:ring-yellow-300/10"
             />
           </form>
 
@@ -176,7 +176,7 @@ export default async function SiteNavbar({
             type="search"
             placeholder={text.search}
             aria-label={text.searchLabel}
-            className="h-10 w-full rounded-xl border border-white/10 bg-[#232326] pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-yellow-300/60 focus:ring-2 focus:ring-yellow-300/10"
+            className="h-10 w-full rounded-xl border border-white/10 bg-[#232326] pl-9 pr-3 text-base text-white outline-none transition placeholder:text-zinc-500 focus:border-yellow-300/60 focus:ring-2 focus:ring-yellow-300/10"
           />
         </form>
       </div>
@@ -205,6 +205,20 @@ export default async function SiteNavbar({
           >
             <Gamepad2 className="h-4 w-4" />
             <span className="sm:hidden">Kategori</span><span className="hidden sm:inline">{text.categories}</span>
+          </Link>
+
+          <Link
+            href="/categories/joki-mobile-legends"
+            className="hidden shrink-0 items-center gap-1 border-b-2 sm:inline-flex sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
+          >
+            Joki
+          </Link>
+
+          <Link
+            href="/categories/akun-mlbb"
+            className="hidden shrink-0 items-center gap-1 border-b-2 sm:inline-flex sm:gap-2 border-transparent px-1.5 py-2.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white sm:px-4 sm:text-sm"
+          >
+            Beli Akun
           </Link>
 
           <Link

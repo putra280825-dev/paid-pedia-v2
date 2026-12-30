@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { Geist } from "next/font/google";
 import { prisma } from "@paidpedia/database";
+import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 import "./animation-controls.css";
 
@@ -70,6 +71,7 @@ const getAppearanceSettings = cache(async () => {
         backgroundAnimation: true,
         cardAnimation: true,
         buttonAnimation: true,
+        bottomNavEnabled: true,
       },
     });
 
@@ -79,6 +81,7 @@ const getAppearanceSettings = cache(async () => {
       background: normalizeAnimationMode(settings?.backgroundAnimation, "background"),
       card: normalizeAnimationMode(settings?.cardAnimation, "card"),
       button: normalizeAnimationMode(settings?.buttonAnimation, "button"),
+      bottomNav: settings?.bottomNavEnabled ?? true,
     };
   } catch (error) {
     console.error("[RootLayout] Failed to read appearance settings:", error);
@@ -88,6 +91,7 @@ const getAppearanceSettings = cache(async () => {
       background: "ambient",
       card: "default",
       button: "default",
+      bottomNav: true,
     };
   }
 });
@@ -136,8 +140,9 @@ export default async function RootLayout({
       data-card-animation={appearance.card}
       data-button-animation={appearance.button}
     >
-      <body className={`${geist.variable} bg-zinc-950 text-white antialiased`}>
+      <body className={`${geist.variable} bg-zinc-950 pb-16 text-white antialiased lg:pb-0`}>
         {children}
+        {appearance.bottomNav && <BottomNav />}
       </body>
     </html>
   );

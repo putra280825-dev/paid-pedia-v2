@@ -14,6 +14,10 @@ const settingsSelect = {
   backgroundAnimation: true,
   cardAnimation: true,
   buttonAnimation: true,
+  slogan: true,
+  tickerText: true,
+  tickerEnabled: true,
+  bottomNavEnabled: true,
 };
 
 export async function GET() {
@@ -35,6 +39,10 @@ export async function GET() {
         backgroundAnimation: "ambient",
         cardAnimation: "lift",
         buttonAnimation: "shimmer",
+        slogan: null,
+        tickerText: null,
+        tickerEnabled: true,
+        bottomNavEnabled: true,
       },
     });
   } catch (error) {
@@ -65,6 +73,10 @@ export async function POST(request: Request) {
     const backgroundAnimation = typeof input.backgroundAnimation === "string" && input.backgroundAnimation.trim() ? input.backgroundAnimation.trim().slice(0, 50) : "ambient";
     const cardAnimation = typeof input.cardAnimation === "string" && input.cardAnimation.trim() ? input.cardAnimation.trim().slice(0, 50) : "lift";
     const buttonAnimation = typeof input.buttonAnimation === "string" && input.buttonAnimation.trim() ? input.buttonAnimation.trim().slice(0, 50) : "shimmer";
+    const slogan = typeof input.slogan === "string" && input.slogan.trim() ? input.slogan.trim().slice(0, 120) : null;
+    const tickerText = typeof input.tickerText === "string" && input.tickerText.trim() ? input.tickerText.trim().slice(0, 300) : null;
+    const tickerEnabled = typeof input.tickerEnabled === "boolean" ? input.tickerEnabled : true;
+    const bottomNavEnabled = typeof input.bottomNavEnabled === "boolean" ? input.bottomNavEnabled : true;
 
     const existing = await prisma.paymentSetting.findFirst({ select: { id: true } });
     const data = {
@@ -79,6 +91,10 @@ export async function POST(request: Request) {
       backgroundAnimation,
       cardAnimation,
       buttonAnimation,
+      slogan,
+      tickerText,
+      tickerEnabled,
+      bottomNavEnabled,
     };
 
     const settings = existing

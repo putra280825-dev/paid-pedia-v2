@@ -169,6 +169,10 @@ model PaymentSetting {
   adminWhatsApp       String?
   animationsEnabled   Boolean  @default(true)
   backgroundAnimation String   @default("ambient")
+  slogan              String?
+  tickerText          String?
+  tickerEnabled       Boolean  @default(true)
+  bottomNavEnabled    Boolean  @default(true)
   cardAnimation       String   @default("lift")
   buttonAnimation     String   @default("shimmer")
 }

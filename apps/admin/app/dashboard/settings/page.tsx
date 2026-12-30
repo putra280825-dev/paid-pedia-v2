@@ -14,6 +14,10 @@ type Settings = {
   cardAnimation: string;
   buttonAnimation: string;
   adminWhatsApp: string;
+  slogan: string;
+  tickerText: string;
+  tickerEnabled: boolean;
+  bottomNavEnabled: boolean;
 };
 
 const defaultSettings: Settings = {
@@ -28,6 +32,10 @@ const defaultSettings: Settings = {
   cardAnimation: "lift",
   buttonAnimation: "shimmer",
   adminWhatsApp: "",
+  slogan: "",
+  tickerText: "",
+  tickerEnabled: true,
+  bottomNavEnabled: true,
 };
 
 export default function SettingsPage() {
@@ -89,6 +97,20 @@ export default function SettingsPage() {
               "shimmer",
               adminWhatsApp:
                 data.settings.adminWhatsApp || "",
+
+            slogan:
+              data.settings.slogan || "",
+
+            tickerText:
+              data.settings.tickerText || "",
+
+            tickerEnabled:
+              data.settings.tickerEnabled ??
+              true,
+
+            bottomNavEnabled:
+              data.settings.bottomNavEnabled ??
+              true,
           });
         }
       } catch (error) {
@@ -250,6 +272,29 @@ export default function SettingsPage() {
           <p className="mt-2 text-xs text-zinc-500">
             Nama ini akan digunakan di navbar dan halaman customer.
           </p>
+        </div>
+
+        <div className="mt-6">
+          <label htmlFor="slogan" className="mb-2 block text-sm font-semibold text-zinc-300">Slogan Beranda</label>
+          <input id="slogan" type="text" value={settings.slogan} onChange={(event) => updateSetting("slogan", event.target.value)} placeholder="PAID PEDIA SELALU ON POINT" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none transition focus:border-yellow-400" />
+          <p className="mt-2 text-xs text-zinc-500">Tampil besar di atas banner beranda. Kosongkan untuk menyembunyikan.</p>
+        </div>
+
+        <div className="mt-6">
+          <label htmlFor="tickerText" className="mb-2 block text-sm font-semibold text-zinc-300">Teks Ticker Pengumuman</label>
+          <input id="tickerText" type="text" value={settings.tickerText} onChange={(event) => updateSetting("tickerText", event.target.value)} placeholder="Promo joki turun harga! Cek kategori Joki Mobile Legends" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none transition focus:border-yellow-400" />
+          <p className="mt-2 text-xs text-zinc-500">Teks berjalan di bawah banner. Kosongkan untuk menyembunyikan.</p>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <button type="button" onClick={() => updateSetting("tickerEnabled", !settings.tickerEnabled)} className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-left">
+            <p className="font-bold text-white">Ticker Pengumuman: {settings.tickerEnabled ? "Nyala" : "Mati"}</p>
+            <p className="mt-1 text-sm text-zinc-500">Klik untuk {settings.tickerEnabled ? "mematikan" : "menyalakan"} teks berjalan.</p>
+          </button>
+          <button type="button" onClick={() => updateSetting("bottomNavEnabled", !settings.bottomNavEnabled)} className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-left">
+            <p className="font-bold text-white">Bottom Nav Mobile: {settings.bottomNavEnabled ? "Nyala" : "Mati"}</p>
+            <p className="mt-1 text-sm text-zinc-500">Menu bawah layar HP (Beranda, Top Up, Joki, Akun, Pesanan).</p>
+          </button>
         </div>
       </section>
 
